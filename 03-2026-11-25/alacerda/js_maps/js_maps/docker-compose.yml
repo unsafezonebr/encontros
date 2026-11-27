@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: jsmaps-backend
+    # Sem "ports": só acessível pela rede interna — o nginx faz proxy de /api.
+    networks:
+      - lab
+
+  frontend:
+    build: ./frontend
+    container_name: jsmaps-frontend
+    ports:
+      - "127.0.0.1:8080:80" # única porta publicada ao host
+    depends_on:
+      - backend
+    networks:
+      - lab
+
+networks:
+  lab:
+    driver: bridge

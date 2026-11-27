@@ -1,0 +1,12 @@
+{
+  "name": "jsmaps-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/inject-fake-leak.mjs"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
